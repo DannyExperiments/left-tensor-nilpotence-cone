@@ -1,0 +1,1 @@
+5,050 factor multiplications; 100 exact reductions modulo t²

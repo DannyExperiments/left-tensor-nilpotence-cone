@@ -1,0 +1,1 @@
+'TensorCone.separates' depends on axioms: [propext, Quot.sound]

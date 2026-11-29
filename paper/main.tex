@@ -1,0 +1,79 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7> cmsy7 <8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\title[Failure of cone closure]{Failure of cone closure for left tensor-nilpotence}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+We answer a question of Sam K. Miller by giving a fixed morphism \(f\) whose left tensor-nilpotence class fails to be triangulated. The morphism is multiplication by \(t+1\) on a tensor-invertible \(\Q[t]\)-bimodule with right action twisted by translation. On the residue module at \(t=0\) the tensor action vanishes. On the first infinitesimal neighborhood it stays nonzero for every tensor power.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For a morphism \(f\) in a monoidal triangulated category \(\mathcal K\), put
+\[
+ N_f=\{Z\in\mathcal K: f^{\otimes n}\otimes\id_Z=0
+          \text{ for some }n\ge 1\}.
+\]
+Balmer's Proposition 2.12 gives closure under cones in the symmetric setting, using the switch in Lemma 2.11 \cite{balmer}. Miller asks for an explicit counterexample to triangulatedness in a general monoidal triangulated category \cite[Remark 10.2, p.~25]{miller}.
+
+\begin{theorem}
+There is an essentially small monoidal triangulated category and an endomorphism \(f\) of a tensor-invertible object for which \(N_f\) fails to be closed under cones.
+\end{theorem}
+
+\section{The bimodules and the triangle}
+Set \(R=\Q[t]\) and \(\sigma(t)=t+1\). Write \(R^e=R\otimes_{\Q}R^{\mathrm{op}}\). Let \(\mathcal K\) be the full subcategory of \(D(R^e)\) whose restrictions to the left and right \(R\)-module categories are both perfect. The tensor is \(\otimes_R^{\mathbf L}\), with unit the diagonal bimodule \(R\). Restriction is exact on triangles, so \(\mathcal K\) is triangulated. To check right perfection of \(M\otimes_R^{\mathbf L}N\), forget the left action on \(M\) and use a bounded finite-projective right \(R\)-complex for \(M\). Its terms tensored with \(N\) are right-module summands of finite direct sums of \(N\). Filtering this bounded complex by its degrees proves right perfection. To check left perfection, forget the right action on \(N\) and use its bounded finite-projective left \(R\)-complex. The ambient derived tensor is associative and exact in each variable. An object of \(\mathcal K\) has bounded cohomology finitely generated over the left \(R\), hence also over \(R^e\). Isomorphism classes of such modules form a set and so do all finite iterated extensions of their shifts, by bounded truncation and local smallness of \(D(R^e)\). Thus \(\mathcal K\) is essentially small.
+
+Take \(X={}_1R_\sigma\), with right action \(r\cdot s=r\sigma(s)\). It is free of rank one on each side. Let \(f:X\to X\) be multiplication by \(t+1\). For each \(k=1,2\), the diagonal bimodule \(R/(t^k)\) lies in \(\mathcal K\) by its two-term free resolution on either side. Set \(A=R/(t)\) and \(B=R/(t^2)\). The exact sequence of diagonal bimodules with inclusion \(1\mapsto t\) and the quotient map gives the distinguished triangle
+\[
+ \underbrace{A}_{\in N_f}\xrightarrow{\,1\mapsto t\,}
+ \underbrace{B}_{\notin N_f}\xrightarrow{\ \mathrm{quotient}\ }
+ \underbrace{A}_{\in N_f}\longrightarrow A[1].
+\]
+
+\section{The tensor powers}
+For integers \(a,b\), the isomorphism of twisted bimodules
+\[
+ {}_1R_{\sigma^a}\otimes_R{}_1R_{\sigma^b}
+   \longrightarrow {}_1R_{\sigma^{a+b}},
+ \qquad r\otimes s\longmapsto r\sigma^a(s)
+\]
+is balanced for the stated right action, intertwines the left and right actions, and has inverse \(r\mapsto r\otimes1\). In particular, \({}_1R_{\sigma^{-1}}\) is the tensor inverse of \(X\). Right freeness of all the twists allows the use of ordinary tensors. Successive factors contribute scalars \(\sigma^j(t+1)=t+j+1\) for \(0\le j<n\), so \(f^{\otimes n}\) acts on \({}_1R_{\sigma^n}\) by \(\prod_{j=1}^n(t+j)\).
+
+For diagonal \(Z=R/(t^k)\), the right-module identification
+\[
+ {}_1R_{\sigma^n}\otimes_R Z\longrightarrow Z,\qquad
+ r\otimes z\longmapsto\sigma^{-n}(r)z
+\]
+has inverse \(z\mapsto 1\otimes z\). In these coordinates \(f^{\otimes n}\otimes\id_Z\) acts by
+\[
+ P_n(t)=\prod_{j=0}^{n-1}(t-j)
+       \equiv (-1)^{n-1}(n-1)!\,t \pmod {t^2}.
+\]
+This gives the zero bimodule map on \(A\) for \(n=1\). For \(B\) it gives a nonzero map on degree-zero cohomology for every \(n\ge1\). The memberships in the triangle follow. Rotating the triangle makes \(B\) the cone of a map \(A[-1]\to A\) between objects of \(N_f\), proving the theorem.
+
+\section{Crossed products and the bilateral variant}
+The same calculation takes place in \(\operatorname{Perf}(R)\rtimes\Z\), using the action \(T_a(M)={}_1R_{\sigma^a}\otimes_R M\) on left-module complexes. In this convention the tensor of \((M,a)\) and \((N,b)\) is \((M\otimes_R^{\mathbf L}T_a N,a+b)\). The endomorphism \(f\) lies on \((R,1)\) and the triangle lies in group degree zero. For \(Z=R/(t^k)\), the left tensor acts on \(T_n(Z)=R/((t+n)^k)\). The substitution \(u=t+n\) gives exactly \(P_n(u)\). This uses the crossed-product construction from Huang and Vashaw \cite[Section~5]{huang-vashaw} and Miller \cite[Definition~8.1]{miller}. Huang and Vashaw already use \(x\mapsto x+1\) on \(\mathbb C[x,y]\) in a crossed-product example about spectra \cite[Example~7.7]{huang-vashaw}. The scalar morphism and the two successive infinitesimal neighborhoods provide the cone-closure witness here.
+
+A single endomorphism \(h\) of \(X\), multiplication by \(t(t+1)\), gives failure of each one-sided class and of their intersection on the same triangle. In the right tensor test, \(\id_Z\otimes h^{\otimes n}\) acts on \(R/(t^k)\) by
+\[
+ Q_n(t)=\prod_{j=0}^{n-1}(t+j)(t+j+1)
+       \equiv (n-1)!\,n!\,t\pmod {t^2}.
+\]
+Indeed \(Z\otimes_R {}_1R_{\sigma^n}\) is \(Z\) with its right action twisted, and the identification \(z\otimes r\mapsto zr\) leaves the scalar unchanged. In the left tensor test, the right-module coordinates above give \(Q_n(t-n)\equiv -(n-1)!\,n!\,t\pmod{t^2}\). The two signs follow from the single factor zero at the origin in each expression, with \(2n-1\) negative constant factors in the shifted expression. Hence \(A\) belongs to both classes and \(B\) belongs to neither, for this same \(h\).
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "left_tensor_nilpotence_cone",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

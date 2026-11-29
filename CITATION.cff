@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript using its title and repository."
+type: software
+title: "Failure of cone closure for left tensor-nilpotence"
+authors:
+  - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/left-tensor-nilpotence-cone"
+preferred-citation:
+  type: article
+  title: "Failure of cone closure for left tensor-nilpotence"
+  authors:
+    - name: DannyExperiments
